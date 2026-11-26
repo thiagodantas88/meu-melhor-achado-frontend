@@ -191,8 +191,7 @@ export default function MobiliaPanel() {
       } else {
         setMessage('')
         setError(
-          `Nenhuma oferta com preço e página direta de produto foi encontrada para "${data.query}". ` +
-          'Tente informar marca, modelo ou uma descrição mais específica.',
+          `Nenhuma das lojas consultadas retornou uma cotação de entrega para "${data.query}" no CEP ${data.cep}.`,
         )
       }
       await loadHistory()
@@ -325,8 +324,7 @@ export default function MobiliaPanel() {
             Buscar móveis para o apartamento
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#6B7280]">
-            Pesquise por nome, modelo, tipo ou descrição. Parceiros aparecem primeiro; depois, os menores preços encontrados.
-            Frete é considerado quando a loja informa na listagem, sempre pensando no CEP 59091-130.
+            Ofertas com entrega cotada para 59091-130, ordenadas pelo menor total de produto e frete.
           </p>
         </div>
         <button type="button" onClick={logout} className="btn-outline w-full sm:w-auto">Sair</button>
